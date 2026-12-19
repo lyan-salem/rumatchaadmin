@@ -1,0 +1,3354 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f5eb">
+<title>RU MATCHA — Admin</title>
+<link rel="icon" type="image/png" href="photo/image copy 26.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --cream:#f7f5eb;
+  --paper:#fffdf7;
+  --red:#8f171d;
+  --red-dark:#741218;
+  --sage:#858b68;
+  --ink:#34372b;
+  --line:rgba(133,139,104,.30);
+}
+
+*,
+*::before,
+*::after{
+  box-sizing:border-box;
+  font-family:'Tajawal',sans-serif!important;
+  font-style:normal!important;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+}
+
+.number{
+  font-family:'Tajawal',sans-serif!important;
+  font-style:normal!important;
+  font-weight:500!important;
+}
+
+.topline{
+  height:9px;
+  background:repeating-linear-gradient(
+    90deg,#d9e7e8 0 13px,#f8f6ed 13px 27px
+  );
+  border-bottom:1px solid var(--line);
+}
+
+header{
+  width:min(1180px,calc(100% - 40px));
+  margin:auto;
+  min-height:88px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--line);
+  gap:16px;
+}
+
+.brand{
+  font-size:29px;
+  font-weight:700;
+  letter-spacing:.17em;
+  color:var(--red);
+  text-decoration:none;
+}
+
+.header-right{
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+
+.sub{
+  color:var(--sage);
+  font-size:11px;
+  letter-spacing:.08em;
+}
+
+button{
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.02em;
+  border:1px solid var(--red);
+  background:var(--red);
+  color:#fffaf0;
+  padding:12px 17px;
+  cursor:pointer;
+  transition:.2s;
+  border-radius:5px;
+}
+
+button:hover{
+  background:var(--red-dark);
+}
+
+button:disabled{
+  opacity:.55;
+  cursor:wait;
+}
+
+.language-button{
+  background:transparent;
+  color:var(--red);
+  min-width:48px;
+  padding:9px 13px;
+}
+
+.language-button:hover{
+  background:#f0e9df;
+}
+
+.secondary{
+  background:transparent;
+  color:var(--red);
+}
+
+.secondary:hover{
+  background:#f5eee8;
+}
+
+main{
+  width:min(1180px,calc(100% - 40px));
+  margin:48px auto 90px;
+}
+
+.heading{
+  margin-bottom:28px;
+}
+
+.eyebrow{
+  color:var(--sage);
+  font-size:11px;
+  letter-spacing:.08em;
+  margin:0 0 10px;
+}
+
+.heading h1{
+  font-size:48px;
+  font-weight:600;
+  line-height:1.2;
+  color:var(--red);
+  margin:0;
+}
+
+.heading p:last-child{
+  color:#777968;
+  font-size:14px;
+  line-height:1.9;
+}
+
+.panel{
+  background:var(--paper);
+  border:1px solid var(--line);
+  padding:26px;
+  border-radius:5px;
+}
+
+.login-panel{
+  max-width:460px;
+  margin:35px auto;
+}
+
+.panel h2{
+  font-size:27px;
+  font-weight:600;
+  color:var(--red);
+  margin:0 0 18px;
+}
+
+label{
+  display:grid;
+  gap:7px;
+  color:#777968;
+  font-size:13px;
+  margin:13px 0;
+}
+
+input{
+  width:100%;
+  border:1px solid var(--line);
+  background:#fff;
+  padding:13px;
+  color:var(--ink);
+  font-size:14px;
+  border-radius:5px;
+  outline:none;
+}
+
+input:focus{
+  border-color:var(--sage);
+}
+
+.hidden{
+  display:none!important;
+}
+
+.message{
+  min-height:22px;
+  margin:12px 0;
+  color:var(--red);
+  font-size:13px;
+  line-height:1.8;
+}
+
+.toolbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:22px 0;
+}
+
+.toolbar-left,
+.toolbar-right{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+/* ================================
+   حالة المتجر
+================================ */
+
+.store-status-panel{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:22px;
+  flex-wrap:wrap;
+  margin:22px 0 25px;
+}
+
+.store-status-heading{
+  flex:1 1 220px;
+  min-width:0;
+}
+
+.store-status-heading h2{
+  margin:0 0 7px;
+  color:var(--red);
+  font-size:24px;
+  font-weight:600;
+}
+
+.store-status-heading p{
+  margin:0;
+  color:#777968;
+  font-size:13px;
+  line-height:1.8;
+}
+
+.store-status-controls{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.store-status-button{
+  min-width:135px;
+  min-height:45px;
+  padding:11px 18px;
+  border-radius:7px;
+  font-size:14px;
+  font-weight:700;
+  transition:.2s;
+}
+
+.store-status-button.open{
+  background:#e8f4e9;
+  color:#187a32;
+  border:1px solid #a8d5ae;
+}
+
+.store-status-button.open:hover,
+.store-status-button.open.active{
+  background:#21883c;
+  color:#fff;
+  border-color:#21883c;
+}
+
+.store-status-button.closed{
+  background:#f9e9e8;
+  color:#b4232a;
+  border:1px solid #e7b9b7;
+}
+
+.store-status-button.closed:hover,
+.store-status-button.closed.active{
+  background:#c83238;
+  color:#fff;
+  border-color:#c83238;
+}
+
+.store-status-current{
+  flex-basis:100%;
+  margin:0;
+  color:#777968;
+  font-size:13px;
+}
+
+.store-status-current strong{
+  font-weight:700;
+  color:var(--ink);
+}
+
+.store-status-message{
+  flex-basis:100%;
+  margin:0;
+}
+
+.store-status-button:disabled{
+  opacity:.55;
+  cursor:wait;
+}
+
+/* ================================
+   أسئلة كيتي
+================================ */
+
+.customer-questions-panel{
+  margin:22px 0 25px;
+}
+
+.customer-questions-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:16px;
+}
+
+.customer-questions-heading h2{
+  color:var(--red);
+  font-size:24px;
+  font-weight:600;
+  margin:0 0 7px;
+}
+
+.customer-questions-heading p{
+  margin:0;
+  color:#777968;
+  font-size:13px;
+  line-height:1.8;
+}
+
+.questions-count{
+  min-width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  background:#f0efe5;
+  color:var(--red);
+  border:1px solid var(--line);
+  border-radius:50%;
+  font-size:17px;
+  font-weight:700;
+}
+
+.customer-questions-list{
+  display:grid;
+  gap:12px;
+}
+
+.customer-question-card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:7px;
+  padding:18px;
+}
+
+.customer-question-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--line);
+}
+
+.customer-question-date{
+  color:#777968;
+  font-size:12px;
+  line-height:1.8;
+}
+
+.customer-question-text{
+  color:var(--ink);
+  font-size:15px;
+  line-height:2;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+  padding:14px 0;
+}
+
+.customer-question-details{
+  display:flex;
+  flex-wrap:wrap;
+  gap:15px;
+  color:#777968;
+  font-size:12px;
+}
+
+.question-status{
+  display:inline-block;
+  padding:6px 11px;
+  background:#fff1d9;
+  color:#98651b;
+  border:1px solid #ead5a9;
+  border-radius:5px;
+  font-size:11px;
+}
+
+/* ================================
+   الإحصائيات
+================================ */
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+  margin:25px 0;
+}
+
+.stat{
+  background:#f0efe5;
+  border:1px solid var(--line);
+  padding:21px;
+  text-align:start;
+  cursor:pointer;
+  transition:.2s;
+  min-width:0;
+  border-radius:5px;
+}
+
+.stat:hover{
+  border-color:var(--red);
+  background:#ebe9dd;
+}
+
+.stat.active{
+  border:1px solid var(--red);
+  background:#fffaf0;
+}
+
+.stat span{
+  display:block;
+  color:#777968;
+  font-size:13px;
+}
+
+.stat strong{
+  display:block;
+  color:var(--red);
+  font-size:36px;
+  font-weight:600;
+  margin-top:7px;
+}
+
+.stat small{
+  display:block;
+  color:#858b68;
+  font-size:11px;
+  margin-top:5px;
+}
+
+/* ================================
+   الطلبات
+================================ */
+
+.section-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:35px 0 18px;
+}
+
+.section-heading h2{
+  font-size:28px;
+  font-weight:600;
+  color:var(--red);
+  margin:0;
+}
+
+.section-count{
+  font-size:13px;
+  color:var(--sage);
+}
+
+.orders{
+  display:grid;
+  gap:16px;
+}
+
+.order-card{
+  background:var(--paper);
+  border:1px solid var(--line);
+  padding:23px;
+  transition:.2s;
+  border-radius:5px;
+}
+
+.order-card.completed-card{
+  border-color:rgba(133,139,104,.55);
+}
+
+.order-card.cancelled-card{
+  border-color:rgba(143,23,29,.35);
+}
+
+.order-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:14px;
+  flex-wrap:wrap;
+  border-bottom:1px solid var(--line);
+  padding-bottom:16px;
+}
+
+.order-date{
+  font-size:12px;
+  color:#777968;
+  line-height:1.8;
+}
+
+.status-badge{
+  display:inline-block;
+  padding:7px 12px;
+  background:#f0efe5;
+  color:var(--sage);
+  font-size:12px;
+  border:1px solid var(--line);
+  border-radius:4px;
+}
+
+.status-badge.done{
+  background:#e9eddf;
+  color:#65734e;
+  border-color:#c9d2b9;
+}
+
+.status-badge.cancelled{
+  background:#f5e8e5;
+  color:var(--red);
+  border-color:#e5c7c4;
+}
+
+.customer{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+  padding:18px 0;
+}
+
+.detail-label{
+  font-size:12px;
+  color:var(--sage);
+  letter-spacing:.02em;
+}
+
+.detail-value{
+  font-size:14px;
+  margin-top:6px;
+  overflow-wrap:anywhere;
+  line-height:1.8;
+}
+
+.items{
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  padding:14px 0;
+}
+
+.items-title{
+  color:var(--sage);
+  font-size:13px;
+  margin-bottom:9px;
+}
+
+.item-row{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:9px 0;
+  font-size:13px;
+  border-bottom:1px dashed #e6d9c5;
+}
+
+.item-row:last-child{
+  border-bottom:0;
+}
+
+.order-bottom{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+  padding-top:17px;
+}
+
+.total{
+  font-size:25px;
+  font-weight:600;
+  color:var(--red);
+  margin-top:3px;
+}
+
+.order-actions{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  flex-wrap:wrap;
+}
+
+.status-actions{
+  justify-content:flex-end;
+  max-width:100%;
+}
+
+.status-stage-button{
+  min-width:112px;
+  padding:12px 15px;
+  border:1px solid var(--line);
+  background:#f5f2e8;
+  color:var(--ink);
+  cursor:pointer;
+  transition:background .2s ease,color .2s ease,border-color .2s ease;
+}
+
+.status-stage-button:hover{
+  border-color:var(--sage);
+  background:#ececdf;
+}
+
+.status-stage-button.active{
+  border-color:var(--sage);
+  background:var(--sage);
+  color:#fff;
+}
+
+.status-stage-button:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+}
+
+.complete-button{
+  min-width:145px;
+  background:var(--red);
+  padding:13px 20px;
+}
+
+.cancel-button{
+  min-width:115px;
+  background:transparent;
+  color:var(--red);
+  border:1px solid var(--red);
+  padding:13px 18px;
+}
+
+.cancel-button:hover{
+  background:#f5e8e5;
+}
+
+.restore-button{
+  min-width:145px;
+  background:var(--sage);
+  border-color:var(--sage);
+  color:white;
+  padding:13px 20px;
+}
+
+.restore-button:hover{
+  background:#6f7654;
+}
+
+.completed-button{
+  background:#858b68;
+  border-color:#858b68;
+  cursor:default;
+}
+
+.completed-button:hover{
+  background:#858b68;
+}
+
+.empty{
+  padding:45px 20px;
+  text-align:center;
+  color:#777968;
+  background:var(--paper);
+  border:1px solid var(--line);
+  font-size:14px;
+  line-height:2;
+  border-radius:5px;
+}
+
+.empty strong{
+  display:block;
+  font-size:24px;
+  font-weight:600;
+  color:var(--red);
+  margin-bottom:5px;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media(max-width:900px){
+
+  .stats{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+}
+
+@media(max-width:620px){
+
+  header{
+    min-height:74px;
+    width:calc(100% - 28px);
+  }
+
+  .brand{
+    font-size:21px;
+  }
+
+  .header-right{
+    gap:9px;
+  }
+
+  .sub{
+    font-size:10px;
+  }
+
+  main{
+    width:calc(100% - 28px);
+    margin:35px auto 60px;
+  }
+
+  .heading h1{
+    font-size:38px;
+  }
+
+  .heading p:last-child{
+    font-size:13px;
+  }
+
+  .panel{
+    padding:20px;
+  }
+
+  .stats{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:9px;
+  }
+
+  .stat{
+    padding:15px 13px;
+  }
+
+  .stat strong{
+    font-size:29px;
+  }
+
+  .stat span{
+    font-size:12px;
+  }
+
+  .stat small{
+    font-size:10px;
+    line-height:1.6;
+  }
+
+  .customer{
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+  }
+
+  .order-card{
+    padding:16px;
+  }
+
+  .order-bottom{
+    align-items:stretch;
+  }
+
+  .order-actions{
+    width:100%;
+    flex-direction:column;
+  }
+
+  .order-actions button{
+    width:100%;
+  }
+
+  .status-stage-button{
+    width:100%;
+  }
+
+  .section-heading h2{
+    font-size:24px;
+  }
+
+  .toolbar-right button{
+    padding:10px 12px;
+  }
+}
+
+/* ================================
+   MOBILE FINISH
+================================ */
+
+html,
+body{
+  width:100%;
+  max-width:100%;
+  overflow-x:hidden;
+}
+
+button,
+input{
+  max-width:100%;
+}
+
+@media(max-width:620px){
+
+  header{
+    width:calc(100% - 24px);
+    min-height:68px;
+    gap:8px;
+    padding:10px 0;
+  }
+
+  .brand{
+    font-size:clamp(17px,5vw,21px);
+    letter-spacing:.10em;
+    white-space:nowrap;
+  }
+
+  .header-right{
+    gap:7px;
+    min-width:0;
+  }
+
+  .sub{
+    font-size:9px;
+    white-space:nowrap;
+  }
+
+  .language-button{
+    min-width:42px;
+    padding:8px 10px;
+  }
+
+  main{
+    width:calc(100% - 24px);
+    margin:26px auto 42px;
+  }
+
+  .heading{
+    margin-bottom:20px;
+  }
+
+  .heading h1{
+    font-size:clamp(29px,8vw,38px);
+    line-height:1.35;
+  }
+
+  .heading p:last-child{
+    margin-top:8px;
+    line-height:1.8;
+  }
+
+  .panel{
+    padding:16px;
+    border-radius:9px;
+  }
+
+  .login-panel{
+    width:100%;
+    margin:22px auto;
+  }
+
+  .panel h2{
+    font-size:23px;
+  }
+
+  input{
+    min-height:46px;
+    font-size:16px;
+  }
+
+  button{
+    min-height:42px;
+    border-radius:7px;
+    touch-action:manipulation;
+  }
+
+  .toolbar{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:12px;
+    margin:18px 0;
+  }
+
+  .toolbar-left,
+  .toolbar-right{
+    width:100%;
+  }
+
+  .toolbar-right{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+  }
+
+  .toolbar-right button{
+    width:100%;
+    min-width:0;
+    padding:10px 7px;
+    font-size:12px;
+  }
+
+  .store-status-panel{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:15px;
+    padding:17px;
+    margin:18px 0 22px;
+  }
+
+  .store-status-heading h2{
+    font-size:22px;
+  }
+
+  .store-status-controls{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+    width:100%;
+  }
+
+  .store-status-button{
+    width:100%;
+    min-width:0;
+    padding:10px 7px;
+    font-size:13px;
+  }
+
+  .stats{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:9px;
+    margin:18px 0 24px;
+  }
+
+  .stat{
+    min-height:112px;
+    padding:13px 11px;
+    border-radius:9px;
+  }
+
+  .stat span{
+    font-size:12px;
+    line-height:1.5;
+  }
+
+  .stat strong{
+    font-size:clamp(25px,7vw,31px);
+    line-height:1.2;
+    overflow-wrap:anywhere;
+  }
+
+  .stat small{
+    font-size:10px;
+    line-height:1.55;
+  }
+
+  .section-heading{
+    margin:25px 0 13px;
+    align-items:center;
+  }
+
+  .section-heading h2{
+    font-size:21px;
+    line-height:1.4;
+  }
+
+  .section-count{
+    font-size:11px;
+  }
+
+  .orders{
+    gap:12px;
+  }
+
+  .order-card{
+    padding:14px;
+    border-radius:9px;
+    min-width:0;
+  }
+
+  .order-top{
+    gap:9px;
+    padding-bottom:12px;
+    align-items:center;
+  }
+
+  .order-date{
+    font-size:11px;
+    overflow-wrap:anywhere;
+  }
+
+  .status-badge{
+    padding:6px 9px;
+    font-size:11px;
+    white-space:nowrap;
+  }
+
+  .customer{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:13px 10px;
+    padding:14px 0;
+  }
+
+  .detail-label{
+    font-size:11px;
+  }
+
+  .detail-value{
+    font-size:13px;
+    line-height:1.7;
+    overflow-wrap:anywhere;
+    word-break:break-word;
+  }
+
+  .items{
+    padding:12px 0;
+  }
+
+  .items-title{
+    font-size:12px;
+  }
+
+  .item-row{
+    align-items:flex-start;
+    gap:8px;
+    font-size:12px;
+    line-height:1.6;
+  }
+
+  .item-row span:first-child{
+    min-width:0;
+    overflow-wrap:anywhere;
+  }
+
+  .item-row span:last-child{
+    flex-shrink:0;
+    white-space:nowrap;
+  }
+
+  .order-bottom{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:13px;
+    padding-top:14px;
+  }
+
+  .total{
+    font-size:23px;
+  }
+
+  .order-actions,
+  .status-actions{
+    display:grid;
+    grid-template-columns:1fr;
+    width:100%;
+    max-width:none;
+    gap:8px;
+  }
+
+  .order-actions button,
+  .status-actions button,
+  .status-stage-button{
+    width:100%;
+    min-width:0;
+    min-height:44px;
+    padding:10px 12px;
+    font-size:13px;
+    white-space:normal;
+  }
+
+  .empty{
+    padding:32px 15px;
+    border-radius:9px;
+  }
+
+  .empty strong{
+    font-size:21px;
+  }
+
+  .message{
+    overflow-wrap:anywhere;
+  }
+
+  .customer-questions-panel{
+    padding:16px;
+    border-radius:9px;
+  }
+
+  .customer-questions-heading h2{
+    font-size:21px;
+  }
+
+  .customer-questions-heading p{
+    font-size:12px;
+  }
+
+  .customer-question-card{
+    padding:14px;
+    border-radius:9px;
+  }
+
+  .customer-question-text{
+    font-size:14px;
+  }
+}
+
+@media(max-width:380px){
+
+  header{
+    width:calc(100% - 20px);
+  }
+
+  main{
+    width:calc(100% - 20px);
+  }
+
+  .sub{
+    display:none;
+  }
+
+  .stats{
+    gap:7px;
+  }
+
+  .stat{
+    padding:11px 9px;
+  }
+
+  .customer{
+    gap:12px 8px;
+  }
+
+  .order-card{
+    padding:12px;
+  }
+}
+
+@media(max-width:350px){
+
+  .stats{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .customer{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .brand{
+    font-size:17px;
+  }
+
+  .toolbar-right{
+    grid-template-columns:1fr;
+  }
+}
+
+/* ================================
+   FINAL MOBILE ADJUSTMENTS
+   تحسين ترتيب لوحة الأدمن
+================================ */
+
+@media(max-width:620px){
+
+  /* منع التمرير الأفقي */
+
+  html,
+  body{
+    overflow-x:hidden;
+  }
+
+  main,
+  header,
+  .panel,
+  .order-card{
+    min-width:0;
+  }
+
+  /* الهيدر */
+
+  header{
+    display:flex;
+    flex-direction:row;
+    justify-content:space-between;
+    align-items:center;
+  }
+
+  .brand{
+    line-height:1.3;
+  }
+
+  .header-right{
+    flex-shrink:0;
+  }
+
+  /* عنوان الصفحة */
+
+  .heading{
+    text-align:right;
+  }
+
+  .heading h1{
+    font-size:34px;
+    line-height:1.4;
+  }
+
+  .eyebrow{
+    font-size:10px;
+    line-height:1.7;
+  }
+
+  /* لوحة تسجيل الدخول */
+
+  .login-panel{
+    max-width:none;
+    width:100%;
+  }
+
+  .login-panel label{
+    width:100%;
+  }
+
+  .login-panel input{
+    width:100%;
+  }
+
+  /* شريط الأدوات */
+
+  .toolbar-left{
+    min-width:0;
+    overflow-wrap:anywhere;
+  }
+
+  .toolbar-right{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .toolbar-right button{
+    min-height:45px;
+  }
+
+  /* حالة المتجر */
+
+  .store-status-panel{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:13px;
+  }
+
+  .store-status-heading{
+    width:100%;
+  }
+
+  .store-status-controls{
+    width:100%;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .store-status-button{
+    min-width:0;
+    width:100%;
+    min-height:47px;
+  }
+
+  .store-status-current,
+  .store-status-message{
+    width:100%;
+    overflow-wrap:anywhere;
+  }
+
+  /* أسئلة كيتي */
+
+  .customer-questions-panel{
+    width:100%;
+    padding:15px;
+  }
+
+  .customer-questions-heading{
+    align-items:center;
+    gap:10px;
+  }
+
+  .customer-questions-heading > div{
+    min-width:0;
+    flex:1;
+  }
+
+  .customer-questions-heading h2{
+    font-size:21px;
+    line-height:1.5;
+  }
+
+  .customer-questions-heading p{
+    line-height:1.8;
+  }
+
+  .questions-count{
+    width:38px;
+    height:38px;
+    min-width:38px;
+    font-size:15px;
+  }
+
+  .customer-question-card{
+    width:100%;
+    min-width:0;
+    padding:13px;
+  }
+
+  .customer-question-top{
+    align-items:flex-start;
+  }
+
+  .customer-question-date{
+    min-width:0;
+    overflow-wrap:anywhere;
+  }
+
+  .customer-question-text{
+    font-size:14px;
+    line-height:1.9;
+    overflow-wrap:anywhere;
+    word-break:break-word;
+  }
+
+  /* الإحصائيات */
+
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+  }
+
+  .stat{
+    width:100%;
+    min-width:0;
+    min-height:115px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:flex-start;
+    padding:14px 12px;
+  }
+
+  .stat span{
+    width:100%;
+    font-size:12px;
+    line-height:1.6;
+  }
+
+  .stat strong{
+    font-size:30px;
+    line-height:1.3;
+    margin-top:8px;
+  }
+
+  .stat small{
+    width:100%;
+    font-size:10px;
+    line-height:1.6;
+  }
+
+  /* عنوان الطلبات */
+
+  .section-heading{
+    display:flex;
+    flex-direction:row;
+    justify-content:space-between;
+    align-items:center;
+    gap:8px;
+  }
+
+  .section-heading h2{
+    font-size:20px;
+    min-width:0;
+  }
+
+  .section-count{
+    flex-shrink:0;
+  }
+
+  /* بطاقات الطلبات */
+
+  .orders{
+    width:100%;
+    min-width:0;
+  }
+
+  .order-card{
+    width:100%;
+    min-width:0;
+    padding:14px;
+    overflow:hidden;
+  }
+
+  .order-top{
+    display:flex;
+    flex-direction:row;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+
+  .order-date{
+    font-size:11px;
+    line-height:1.8;
+  }
+
+  .status-badge{
+    flex-shrink:0;
+    font-size:11px;
+  }
+
+  /* بيانات العميل */
+
+  .customer{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:15px 12px;
+    width:100%;
+  }
+
+  .customer > div{
+    min-width:0;
+  }
+
+  .detail-label{
+    font-size:11px;
+    line-height:1.6;
+  }
+
+  .detail-value{
+    font-size:13px;
+    line-height:1.8;
+    overflow-wrap:anywhere;
+    word-break:break-word;
+  }
+
+  /* تفاصيل المنتجات */
+
+  .items{
+    width:100%;
+    min-width:0;
+  }
+
+  .item-row{
+    width:100%;
+    display:flex;
+    flex-direction:row;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:8px;
+    font-size:12px;
+  }
+
+  .item-row span:first-child{
+    flex:1;
+    min-width:0;
+    overflow-wrap:anywhere;
+  }
+
+  .item-row span:last-child{
+    flex-shrink:0;
+    text-align:left;
+    white-space:nowrap;
+  }
+
+  /* الإجمالي */
+
+  .order-bottom{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:14px;
+    width:100%;
+  }
+
+  .order-bottom > div:first-child{
+    width:100%;
+  }
+
+  .total{
+    font-size:24px;
+  }
+
+  /* أزرار حالة الطلب */
+
+  .order-actions,
+  .status-actions{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    width:100%;
+    max-width:100%;
+    gap:6px;
+  }
+
+  .order-actions button,
+  .status-actions button,
+  .status-stage-button{
+    width:100%;
+    min-width:0;
+    min-height:49px;
+    padding:8px 4px;
+    font-size:12px;
+    line-height:1.45;
+    white-space:normal;
+    overflow-wrap:anywhere;
+    border-radius:7px;
+  }
+
+  .status-stage-button.active{
+    font-weight:700;
+  }
+
+  /* حالة الطلبات الفارغة */
+
+  .empty{
+    width:100%;
+    padding:30px 14px;
+    line-height:1.9;
+  }
+
+  .empty strong{
+    font-size:21px;
+    line-height:1.6;
+  }
+
+  /* الرسائل */
+
+  .message{
+    width:100%;
+    font-size:12px;
+    line-height:1.8;
+    overflow-wrap:anywhere;
+  }
+
+}
+
+/* ================================
+   SMALL MOBILE
+================================ */
+
+@media(max-width:380px){
+
+  header{
+    width:calc(100% - 20px);
+  }
+
+  main{
+    width:calc(100% - 20px);
+  }
+
+  .brand{
+    font-size:17px;
+    letter-spacing:.08em;
+  }
+
+  .heading h1{
+    font-size:30px;
+  }
+
+  .panel{
+    padding:13px;
+  }
+
+  .store-status-panel{
+    padding:14px;
+  }
+
+  .customer-questions-panel{
+    padding:13px;
+  }
+
+  .stat{
+    min-height:108px;
+    padding:11px 9px;
+  }
+
+  .stat span{
+    font-size:11px;
+  }
+
+  .stat strong{
+    font-size:27px;
+  }
+
+  .stat small{
+    font-size:9px;
+  }
+
+  .order-card{
+    padding:11px;
+  }
+
+  .customer{
+    gap:12px 8px;
+  }
+
+  .detail-value{
+    font-size:12px;
+  }
+
+  .status-actions{
+    gap:5px;
+  }
+
+  .status-actions button{
+    font-size:11px;
+    padding:7px 3px;
+    min-height:47px;
+  }
+
+  .item-row{
+    font-size:11px;
+  }
+
+}
+
+/* ================================
+   VERY SMALL SCREENS
+================================ */
+
+@media(max-width:340px){
+
+  .brand{
+    font-size:16px;
+  }
+
+  .language-button{
+    min-width:38px;
+    padding:7px;
+  }
+
+  .toolbar-right{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .status-actions button{
+    font-size:10px;
+  }
+
+  .stat span{
+    font-size:10px;
+  }
+
+}
+
+/* ================================
+   ACCESSIBILITY
+================================ */
+
+@media(prefers-reduced-motion:reduce){
+
+  *,
+  *::before,
+  *::after{
+    scroll-behavior:auto!important;
+    transition:none!important;
+    animation:none!important;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="topline"></div>
+
+<header>
+  <a class="brand" href="index.html">RU MATCHA</a>
+
+  <div class="header-right">
+    <span class="sub" data-i="admin">Private admin</span>
+    <button class="language-button" id="languageButton" type="button">EN</button>
+  </div>
+</header>
+
+<main>
+
+  <div class="heading">
+    <p class="eyebrow" data-i="eyebrow">RU MATCHA · ORDER MANAGEMENT</p>
+    <h1 data-i="title">إدارة الطلبات</h1>
+    <p data-i="description">مرحباً بك في لوحة إدارة طلبات RU MATCHA.</p>
+  </div>
+
+  <!-- تسجيل دخول الأدمن -->
+
+  <section class="panel login-panel" id="loginPanel">
+
+    <h2 data-i="loginTitle">تسجيل دخول الأدمن</h2>
+
+    <form id="loginForm">
+
+      <label>
+        <span data-i="email">البريد الإلكتروني</span>
+        <input id="email" type="email" autocomplete="username" required>
+      </label>
+
+      <label>
+        <span data-i="password">كلمة المرور</span>
+        <input id="password" type="password" autocomplete="current-password" required>
+      </label>
+
+      <button id="loginButton" type="submit" style="width:100%;margin-top:8px">
+        <span data-i="signIn">تسجيل الدخول</span>
+      </button>
+
+    </form>
+
+    <p class="message" id="loginMessage" role="status"></p>
+
+  </section>
+
+  <!-- لوحة الأدمن -->
+
+  <section id="dashboard" class="hidden">
+
+    <div class="toolbar">
+
+      <div class="toolbar-left">
+        <span id="signedInAs" style="font-size:13px;color:#777968"></span>
+      </div>
+
+      <div class="toolbar-right">
+
+        <button class="secondary" id="refreshButton" type="button" data-i="refresh">
+          تحديث
+        </button>
+
+        <button class="secondary" id="signOutButton" type="button" data-i="signOut">
+          تسجيل الخروج
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- حالة المتجر -->
+
+    <section class="panel store-status-panel" aria-labelledby="storeStatusTitle">
+
+      <div class="store-status-heading">
+
+        <h2 id="storeStatusTitle" data-i="storeSettings">
+          حالة المتجر
+        </h2>
+
+        <p data-i="storeSettingsHint">
+          تحكمي في ظهور حالة المتجر للعملاء.
+        </p>
+
+      </div>
+
+      <div class="store-status-controls">
+
+        <button
+          class="store-status-button open"
+          id="storeOpenButton"
+          type="button"
+          aria-pressed="false"
+          data-i="storeOpen">
+          مفتوح الحين
+        </button>
+
+        <button
+          class="store-status-button closed"
+          id="storeClosedButton"
+          type="button"
+          aria-pressed="false"
+          data-i="storeClosed">
+          مغلق
+        </button>
+
+      </div>
+
+      <p class="store-status-current" id="storeStatusCurrent" aria-live="polite">
+        الحالة الحالية: جاري التحميل...
+      </p>
+
+      <p class="message store-status-message" id="storeStatusMessage" role="status"></p>
+
+    </section>
+
+    <!-- أسئلة كيتي -->
+
+    <section class="panel customer-questions-panel" aria-labelledby="customerQuestionsTitle">
+
+      <div class="customer-questions-heading">
+
+        <div>
+
+          <h2 id="customerQuestionsTitle" data-i="customerQuestions">
+            أسئلة العملاء
+          </h2>
+
+          <p data-i="customerQuestionsHint">
+            جميع الأسئلة المرسلة إلى كيتي من العملاء.
+          </p>
+
+        </div>
+
+        <span class="questions-count" id="questionsCount">0</span>
+
+      </div>
+
+      <p class="message" id="questionsMessage" role="status"></p>
+
+      <div class="customer-questions-list" id="customerQuestionsList">
+
+        <div class="empty">
+          جاري تحميل الأسئلة...
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- إحصائيات الطلبات -->
+
+    <div class="stats">
+
+      <div class="stat active" data-view="today">
+        <span data-i="todayOrders">الطلبات النشطة</span>
+        <strong id="allCount">0</strong>
+        <small data-i="todayHint">الطلبات الجديدة وغير المجهزة</small>
+      </div>
+
+      <div class="stat" data-view="pending">
+        <span data-i="pendingOrders">قيد التجهيز</span>
+        <strong id="pendingCount">0</strong>
+        <small data-i="pendingHint">الطلبات التي بدأ تجهيزها</small>
+      </div>
+
+      <div class="stat" data-view="completed">
+        <span data-i="completedOrders">تم التوصيل</span>
+        <strong id="completedCount">0</strong>
+        <small data-i="completedHint">الطلبات المكتملة اليوم</small>
+      </div>
+
+      <div class="stat" data-view="cancelled">
+        <span data-i="cancelledOrders">الطلبات الملغاة</span>
+        <strong id="cancelledCount">0</strong>
+        <small data-i="cancelledHint">الطلبات الملغاة اليوم</small>
+      </div>
+
+    </div>
+
+    <!-- قائمة الطلبات -->
+
+    <div class="section-heading">
+      <h2 id="listTitle">الطلبات النشطة</h2>
+      <span class="section-count" id="listCount">0</span>
+    </div>
+
+    <p class="message" id="dashboardMessage" role="status"></p>
+
+    <div class="orders" id="ordersList"></div>
+
+  </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+"use strict";
+
+/* ================================
+   SUPABASE
+================================ */
+
+const SUPABASE_URL = "https://lajkkqedshzuhjqperua.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_lMYsTLO0WU-hVIHPno3N8g_qOHSwwq9";
+
+const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+);
+
+/* ================================
+   ELEMENTS
+================================ */
+
+const loginPanel = document.getElementById("loginPanel");
+const dashboard = document.getElementById("dashboard");
+const loginMessage = document.getElementById("loginMessage");
+const dashboardMessage = document.getElementById("dashboardMessage");
+const ordersList = document.getElementById("ordersList");
+
+let cachedOrders = [];
+let cachedQuestions = [];
+
+let currentView = "today";
+let currentLanguage = "ar";
+let currentStoreIsOpen = null;
+
+let questionsLoading = false;
+
+/* ================================
+   TRANSLATIONS
+================================ */
+
+const translations = {
+
+  ar:{
+
+    admin:"لوحة الإدارة الخاصة",
+    eyebrow:"RU MATCHA · إدارة الطلبات",
+    title:"إدارة الطلبات",
+    description:"مرحباً بك في لوحة إدارة طلبات RU MATCHA.",
+
+    loginTitle:"تسجيل دخول الأدمن",
+    email:"البريد الإلكتروني",
+    password:"كلمة المرور",
+    signIn:"تسجيل الدخول",
+
+    refresh:"تحديث",
+    signOut:"تسجيل الخروج",
+
+    storeSettings:"حالة المتجر",
+    storeSettingsHint:"تحكمي في ظهور حالة المتجر للعملاء.",
+    storeOpen:"مفتوح الحين",
+    storeClosed:"مغلق",
+    storeCurrent:"الحالة الحالية",
+    storeLoading:"جاري تحميل حالة المتجر...",
+    storeSaving:"جاري حفظ حالة المتجر...",
+    storeSavedOpen:"تم تغيير حالة المتجر إلى مفتوح.",
+    storeSavedClosed:"تم تغيير حالة المتجر إلى مغلق.",
+    storeError:"تعذر تحديث حالة المتجر. حاولي مرة أخرى.",
+
+    customerQuestions:"أسئلة العملاء",
+    customerQuestionsHint:"جميع الأسئلة المرسلة إلى كيتي من العملاء.",
+    questionNew:"سؤال جديد",
+    noQuestions:"لا توجد أسئلة حالياً",
+    noQuestionsText:"ستظهر أسئلة العملاء هنا عند إرسالها.",
+    questionsLoadError:"تعذر تحميل أسئلة العملاء.",
+
+    todayOrders:"الطلبات النشطة",
+    todayHint:"الطلبات الجديدة وغير المجهزة",
+
+    pendingOrders:"قيد التجهيز",
+    pendingHint:"الطلبات التي بدأ تجهيزها",
+
+    completedOrders:"تم التوصيل",
+    completedHint:"الطلبات المكتملة اليوم",
+
+    cancelledOrders:"الطلبات الملغاة",
+    cancelledHint:"الطلبات الملغاة اليوم",
+
+    todayTitle:"الطلبات النشطة",
+    pendingTitle:"الطلبات قيد التجهيز",
+    completedTitle:"الطلبات التي تم توصيلها",
+    cancelledTitle:"الطلبات الملغاة",
+
+    customer:"اسم العميل",
+    mobile:"رقم الجوال",
+    payment:"طريقة الدفع",
+    pickup:"طريقة الاستلام",
+    pickupValue:"الاستلام من RU MATCHA",
+
+    online:"دفع إلكتروني",
+    cash:"الدفع عند الاستلام",
+
+    total:"الإجمالي",
+    items:"تفاصيل الطلب",
+
+    complete:"تم الإنجاز",
+    completed:"تم التوصيل",
+    cancelled:"ملغي",
+
+    restore:"إرجاع الطلب",
+
+    new:"جديد",
+    preparing:"قيد التجهيز",
+    ready:"تم الطلب",
+
+    noOrders:"لا توجد طلبات هنا",
+    noOrdersText:"ستظهر الطلبات هنا عند وصولها.",
+
+    order:"طلب",
+    count:"طلب",
+
+    loading:"جاري التحميل...",
+    loaded:"تم تحديث الطلبات بنجاح.",
+
+    updateError:"تعذر تحديث الطلب. حاولي مرة أخرى.",
+    loginError:"تعذر تسجيل الدخول. تأكدي من البريد وكلمة المرور.",
+    notAdmin:"هذا الحساب غير مصرح له بالدخول.",
+    verifyError:"تعذر التحقق من صلاحيات الأدمن.",
+
+    signOutMessage:"تم تسجيل الخروج.",
+
+    saving:"جاري الحفظ...",
+    saved:"تم تحديث الطلب بنجاح!",
+    cancelledSaved:"تم إلغاء الطلب بنجاح!",
+    restored:"تم إرجاع الطلب بنجاح!",
+
+    paymentCash:"نقداً",
+    paymentOnline:"إلكتروني",
+
+    stageOrdered:"تم الطلب",
+    stagePreparing:"قيد التجهيز",
+    stageDelivered:"تم التوصيل",
+
+    statusUpdated:"تم تحديث حالة الطلب بنجاح."
+
+  },
+
+  en:{
+
+    admin:"Private admin",
+    eyebrow:"RU MATCHA · ORDER MANAGEMENT",
+    title:"Orders dashboard",
+    description:"Welcome to your RU MATCHA order management dashboard.",
+
+    loginTitle:"Admin sign in",
+    email:"Email address",
+    password:"Password",
+    signIn:"SIGN IN",
+
+    refresh:"REFRESH",
+    signOut:"SIGN OUT",
+
+    storeSettings:"Store availability",
+    storeSettingsHint:"Choose whether customers see the store as open or closed.",
+    storeOpen:"Open now",
+    storeClosed:"Closed",
+    storeCurrent:"Current status",
+    storeLoading:"Loading store status...",
+    storeSaving:"Saving store status...",
+    storeSavedOpen:"The store is now open.",
+    storeSavedClosed:"The store is now closed.",
+    storeError:"Could not update the store status. Please try again.",
+
+    customerQuestions:"Customer questions",
+    customerQuestionsHint:"All questions submitted to Kiti by customers.",
+    questionNew:"New question",
+    noQuestions:"No questions yet",
+    noQuestionsText:"Customer questions will appear here.",
+    questionsLoadError:"Could not load customer questions.",
+
+    todayOrders:"Active orders",
+    todayHint:"New orders waiting to be prepared",
+
+    pendingOrders:"Preparing",
+    pendingHint:"Orders currently being prepared",
+
+    completedOrders:"Delivered",
+    completedHint:"Orders completed today",
+
+    cancelledOrders:"Cancelled orders",
+    cancelledHint:"Orders cancelled today",
+
+    todayTitle:"Active orders",
+    pendingTitle:"Orders being prepared",
+    completedTitle:"Delivered orders",
+    cancelledTitle:"Cancelled orders",
+
+    customer:"Customer",
+    mobile:"Mobile",
+    payment:"Payment method",
+    pickup:"Pickup method",
+    pickupValue:"At RU MATCHA",
+
+    online:"Online payment",
+    cash:"Pay at pickup",
+
+    total:"Total",
+    items:"Order details",
+
+    complete:"Mark as completed",
+    completed:"Delivered",
+    cancelled:"Cancelled",
+
+    restore:"Restore order",
+
+    new:"New",
+    preparing:"Preparing",
+    ready:"Order received",
+
+    noOrders:"No orders here",
+    noOrdersText:"New orders will appear here.",
+
+    order:"Order",
+    count:"orders",
+
+    loading:"Loading...",
+    loaded:"Orders updated successfully.",
+
+    updateError:"Could not update this order. Please try again.",
+    loginError:"Sign in failed. Check your email and password.",
+    notAdmin:"This account is not authorized.",
+    verifyError:"Could not verify administrator access.",
+
+    signOutMessage:"You have signed out.",
+
+    saving:"Saving...",
+    saved:"Order updated successfully!",
+    cancelledSaved:"Order cancelled successfully!",
+    restored:"Order restored successfully!",
+
+    paymentCash:"Cash",
+    paymentOnline:"Online",
+
+    stageOrdered:"Order received",
+    stagePreparing:"Preparing",
+    stageDelivered:"Delivered",
+
+    statusUpdated:"Order status updated successfully."
+
+  }
+
+};
+
+/* ================================
+   TRANSLATION HELPER
+================================ */
+
+function t(key){
+    return translations[currentLanguage]?.[key] || key;
+}
+
+/* ================================
+   LANGUAGE
+================================ */
+
+function applyLanguage(){
+
+    document.documentElement.lang = currentLanguage;
+
+    document.documentElement.dir =
+        currentLanguage === "ar" ? "rtl" : "ltr";
+
+    document.querySelectorAll("[data-i]").forEach(element=>{
+        element.textContent = t(element.dataset.i);
+    });
+
+    document.getElementById("languageButton").textContent =
+        currentLanguage === "ar" ? "EN" : "AR";
+
+    const signedInUser = document.getElementById("signedInAs");
+
+    if(signedInUser.dataset.email){
+
+        signedInUser.textContent = currentLanguage === "ar"
+            ? `مسجل الدخول: ${signedInUser.dataset.email}`
+            : `Signed in: ${signedInUser.dataset.email}`;
+
+    }
+
+    document.getElementById("listTitle").textContent =
+        getViewTitle();
+
+    renderOrders();
+    renderStoreStatus();
+    renderCustomerQuestions();
+}
+
+document.getElementById("languageButton")
+.addEventListener("click",()=>{
+
+    currentLanguage = currentLanguage === "ar" ? "en" : "ar";
+
+    localStorage.setItem("ruAdminLanguage",currentLanguage);
+
+    applyLanguage();
+
+});
+
+currentLanguage = localStorage.getItem("ruAdminLanguage") || "ar";
+
+if(!translations[currentLanguage]){
+    currentLanguage = "ar";
+}
+
+applyLanguage();
+
+/* ================================
+   HELPERS
+================================ */
+
+function escapeHtml(value){
+
+    return String(value ?? "").replace(/[&<>"']/g,char=>({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        "\"":"&quot;",
+        "'":"&#39;"
+    })[char]);
+
+}
+
+function sar(value){
+
+    const amount = Number(value || 0)
+        .toFixed(2)
+        .replace(/\.00$/,"");
+
+    return currentLanguage === "ar"
+        ? `${amount} ر.س`
+        : `${amount} SAR`;
+
+}
+
+function dateText(value){
+
+    const date = new Date(value);
+
+    if(Number.isNaN(date.getTime())) return "";
+
+    return date.toLocaleString(
+        currentLanguage === "ar" ? "ar-SA" : "en-SA",
+        {
+            timeZone:"Asia/Riyadh",
+            dateStyle:"medium",
+            timeStyle:"short"
+        }
+    );
+
+}
+
+/* ================================
+   RIYADH DATE
+================================ */
+
+function getRiyadhDate(value){
+
+    const date = new Date(value);
+
+    if(Number.isNaN(date.getTime())) return "";
+
+    return new Intl.DateTimeFormat("en-CA",{
+        timeZone:"Asia/Riyadh",
+        year:"numeric",
+        month:"2-digit",
+        day:"2-digit"
+    }).format(date);
+
+}
+
+function isToday(order){
+
+    const orderDate = order.order_day
+        ? String(order.order_day).slice(0,10)
+        : getRiyadhDate(order.created_at);
+
+    return orderDate === getRiyadhDate(new Date());
+
+}
+
+/* ================================
+   MESSAGES
+================================ */
+
+function setMessage(element,message,isError=true){
+
+    if(!element) return;
+
+    element.textContent = message;
+
+    element.style.color = isError
+        ? "var(--red)"
+        : "var(--sage)";
+
+}
+
+/* ================================
+   STORE STATUS
+================================ */
+
+function renderStoreStatus(){
+
+    const openButton = document.getElementById("storeOpenButton");
+    const closedButton = document.getElementById("storeClosedButton");
+    const currentLabel = document.getElementById("storeStatusCurrent");
+
+    if(!openButton || !closedButton || !currentLabel){
+        return;
+    }
+
+    const isOpen = currentStoreIsOpen === true;
+
+    openButton.classList.toggle("active",isOpen);
+
+    closedButton.classList.toggle(
+        "active",
+        currentStoreIsOpen === false
+    );
+
+    openButton.setAttribute("aria-pressed",String(isOpen));
+
+    closedButton.setAttribute(
+        "aria-pressed",
+        String(currentStoreIsOpen === false)
+    );
+
+    if(currentStoreIsOpen === null){
+
+        currentLabel.textContent = t("storeLoading");
+
+    }else{
+
+        currentLabel.innerHTML =
+            `${t("storeCurrent")}: <strong>${
+                isOpen ? t("storeOpen") : t("storeClosed")
+            }</strong>`;
+
+    }
+
+}
+
+/* تحميل حالة المتجر */
+
+async function loadStoreStatus(){
+
+    const message = document.getElementById("storeStatusMessage");
+
+    renderStoreStatus();
+
+    const {data,error} = await db
+        .from("store_status")
+        .select("is_open")
+        .eq("id",1)
+        .maybeSingle();
+
+    if(error || !data){
+
+        console.error("تعذر تحميل حالة المتجر:",error);
+
+        setMessage(message,t("storeError"));
+
+        return;
+
+    }
+
+    currentStoreIsOpen = data.is_open === true;
+
+    renderStoreStatus();
+
+    setMessage(message,"",false);
+
+}
+
+/* تغيير حالة المتجر */
+
+async function updateStoreStatus(nextIsOpen){
+
+    if(currentStoreIsOpen === nextIsOpen){
+        return;
+    }
+
+    const openButton = document.getElementById("storeOpenButton");
+    const closedButton = document.getElementById("storeClosedButton");
+    const message = document.getElementById("storeStatusMessage");
+
+    openButton.disabled = true;
+    closedButton.disabled = true;
+
+    setMessage(message,t("storeSaving"),false);
+
+    try{
+
+        const {data,error} = await db
+            .from("store_status")
+            .update({is_open:nextIsOpen})
+            .eq("id",1)
+            .select("is_open")
+            .maybeSingle();
+
+        if(error) throw error;
+
+        if(!data){
+            throw new Error("Store status row was not updated.");
+        }
+
+        currentStoreIsOpen = data.is_open === true;
+
+        renderStoreStatus();
+
+        setMessage(
+            message,
+            currentStoreIsOpen ? t("storeSavedOpen") : t("storeSavedClosed"),
+            false
+        );
+
+    }catch(error){
+
+        console.error("تعذر تحديث حالة المتجر:",error);
+
+        setMessage(message,t("storeError"));
+
+        await loadStoreStatus();
+
+    }finally{
+
+        openButton.disabled = false;
+        closedButton.disabled = false;
+
+    }
+
+}
+
+document.getElementById("storeOpenButton")
+.addEventListener("click",()=>{
+    updateStoreStatus(true);
+});
+
+document.getElementById("storeClosedButton")
+.addEventListener("click",()=>{
+    updateStoreStatus(false);
+});
+
+/* ================================
+   أسئلة كيتي
+================================ */
+
+/*
+   ملاحظة:
+   الموقع يحفظ الأسئلة في جدول:
+   kiti_questions
+
+   الحقول المستخدمة:
+   id
+   question
+   created_at
+*/
+
+/* تحميل أسئلة كيتي */
+
+async function loadCustomerQuestions(){
+
+    if(dashboard.classList.contains("hidden")){
+        return;
+    }
+
+    if(questionsLoading){
+        return;
+    }
+
+    questionsLoading = true;
+
+    const message = document.getElementById("questionsMessage");
+
+    try{
+
+        const {data,error} = await db
+            .from("kiti_questions")
+            .select("id, question, created_at")
+            .order("created_at",{ascending:false})
+            .limit(100);
+
+        if(error) throw error;
+
+        cachedQuestions = data || [];
+
+        renderCustomerQuestions();
+
+        setMessage(message,"",false);
+
+    }catch(error){
+
+        console.error("تعذر تحميل أسئلة كيتي:",error);
+
+        setMessage(
+            message,
+            t("questionsLoadError") + " " + error.message
+        );
+
+    }finally{
+
+        questionsLoading = false;
+
+    }
+
+}
+
+/* عرض أسئلة كيتي */
+
+function renderCustomerQuestions(){
+
+    const list = document.getElementById("customerQuestionsList");
+    const count = document.getElementById("questionsCount");
+
+    if(!list || !count){
+        return;
+    }
+
+    count.textContent = cachedQuestions.length;
+
+    if(!cachedQuestions.length){
+
+        list.innerHTML = `
+            <div class="empty">
+                <strong>${t("noQuestions")}</strong>
+                ${t("noQuestionsText")}
+            </div>
+        `;
+
+        return;
+
+    }
+
+    list.innerHTML = cachedQuestions.map(question=>{
+
+        return `
+
+            <article class="customer-question-card">
+
+                <div class="customer-question-top">
+
+                    <span class="customer-question-date">
+                        ${escapeHtml(dateText(question.created_at))}
+                    </span>
+
+                    <span class="question-status">
+                        ${t("questionNew")}
+                    </span>
+
+                </div>
+
+                <div class="customer-question-text">${escapeHtml(question.question)}</div>
+
+                <div class="customer-question-details">
+
+                    <span>
+                        ${t("order")} #${escapeHtml(question.id)}
+                    </span>
+
+                </div>
+
+            </article>
+
+        `;
+
+    }).join("");
+
+}
+
+/* ================================
+   DASHBOARD FILTERS
+================================ */
+
+function getTodayOrders(){
+
+    return cachedOrders.filter(order=>
+        order.status === "new" ||
+        order.status === "ready"
+    );
+
+}
+
+function getPendingOrders(){
+
+    return cachedOrders.filter(order=>
+        order.status === "preparing"
+    );
+
+}
+
+function getCompletedOrders(){
+
+    return cachedOrders.filter(order=>
+        order.status === "completed" && isToday(order)
+    );
+
+}
+
+function getCancelledOrders(){
+
+    return cachedOrders.filter(order=>
+        order.status === "cancelled" && isToday(order)
+    );
+
+}
+
+/* ================================
+   ADMIN VERIFICATION
+================================ */
+
+async function verifyAdmin(user){
+
+    const {data,error} = await db
+        .from("admin_users")
+        .select("user_id")
+        .eq("user_id",user.id)
+        .maybeSingle();
+
+    if(error) throw error;
+
+    return Boolean(data);
+
+}
+
+/* ================================
+   SHOW DASHBOARD
+================================ */
+
+async function showDashboard(user){
+
+    try{
+
+        const isAdmin = await verifyAdmin(user);
+
+        if(!isAdmin){
+
+            await db.auth.signOut();
+
+            loginPanel.classList.remove("hidden");
+            dashboard.classList.add("hidden");
+
+            setMessage(loginMessage,t("notAdmin"));
+
+            return;
+
+        }
+
+        loginPanel.classList.add("hidden");
+        dashboard.classList.remove("hidden");
+
+        const signedInElement = document.getElementById("signedInAs");
+
+        signedInElement.dataset.email = user.email || "Admin";
+
+        signedInElement.textContent = currentLanguage === "ar"
+            ? `مسجل الدخول: ${user.email || "الأدمن"}`
+            : `Signed in: ${user.email || "Admin"}`;
+
+        await loadOrders();
+        await loadStoreStatus();
+        await loadCustomerQuestions();
+
+    }catch(error){
+
+        console.error(error);
+
+        await db.auth.signOut();
+
+        loginPanel.classList.remove("hidden");
+        dashboard.classList.add("hidden");
+
+        setMessage(loginMessage,t("verifyError"));
+
+    }
+
+}
+
+/* ================================
+   LOGIN
+================================ */
+
+document.getElementById("loginForm")
+.addEventListener("submit",async event=>{
+
+    event.preventDefault();
+
+    const button = document.getElementById("loginButton");
+
+    button.disabled = true;
+
+    setMessage(loginMessage,t("saving"),false);
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    try{
+
+        const {data,error} = await db.auth.signInWithPassword({
+            email,
+            password
+        });
+
+        if(error) throw error;
+
+        await showDashboard(data.user);
+
+    }catch(error){
+
+        console.error(error);
+
+        setMessage(loginMessage,t("loginError"));
+
+    }finally{
+
+        button.disabled = false;
+
+    }
+
+});
+
+/* ================================
+   LOAD ORDERS
+================================ */
+
+async function loadOrders(){
+
+    if(dashboard.classList.contains("hidden")) return;
+
+    setMessage(dashboardMessage,t("loading"),false);
+
+    ordersList.innerHTML = "";
+
+    const {data,error} = await db
+        .from("orders")
+        .select(`
+            id,
+            order_number,
+            customer_name,
+            customer_phone,
+            total,
+            payment_method,
+            status,
+            created_at,
+            order_day,
+            order_items (
+                id,
+                product_name,
+                quantity,
+                unit_price,
+                line_total
+            )
+        `)
+        .order("created_at",{ascending:false});
+
+    if(error){
+
+        console.error(error);
+
+        setMessage(dashboardMessage,t("updateError"));
+
+        return;
+
+    }
+
+    cachedOrders = data || [];
+
+    updateStatistics();
+
+    renderOrders();
+
+    setMessage(dashboardMessage,t("loaded"),false);
+
+}
+
+/* ================================
+   UPDATE STATISTICS
+================================ */
+
+function updateStatistics(){
+
+    const todayOrders = getTodayOrders();
+    const pending = getPendingOrders();
+    const completed = getCompletedOrders();
+    const cancelled = getCancelledOrders();
+
+    document.getElementById("allCount").textContent = todayOrders.length;
+
+    document.getElementById("completedCount").textContent = completed.length;
+
+    document.getElementById("pendingCount").textContent = pending.length;
+
+    document.getElementById("cancelledCount").textContent = cancelled.length;
+
+}
+
+/* ================================
+   VIEW TITLE
+================================ */
+
+function getViewTitle(){
+
+    if(currentView === "pending"){
+        return t("pendingTitle");
+    }
+
+    if(currentView === "completed"){
+        return t("completedTitle");
+    }
+
+    if(currentView === "cancelled"){
+        return t("cancelledTitle");
+    }
+
+    return t("todayTitle");
+
+}
+
+/* ================================
+   CHANGE VIEW
+================================ */
+
+function changeView(view){
+
+    currentView = view;
+
+    document.querySelectorAll(".stat").forEach(stat=>{
+
+        stat.classList.toggle(
+            "active",
+            stat.dataset.view === view
+        );
+
+    });
+
+    document.getElementById("listTitle").textContent = getViewTitle();
+
+    renderOrders();
+
+}
+
+document.querySelectorAll(".stat").forEach(stat=>{
+
+    stat.addEventListener("click",()=>{
+        changeView(stat.dataset.view);
+    });
+
+});
+
+/* ================================
+   RENDER ORDERS
+================================ */
+
+function renderOrders(){
+
+    if(!dashboard || dashboard.classList.contains("hidden")){
+        return;
+    }
+
+    let visible = [];
+
+    if(currentView === "today"){
+
+        visible = getTodayOrders();
+
+    }else if(currentView === "pending"){
+
+        visible = getPendingOrders();
+
+    }else if(currentView === "completed"){
+
+        visible = getCompletedOrders();
+
+    }else if(currentView === "cancelled"){
+
+        visible = getCancelledOrders();
+
+    }
+
+    document.getElementById("listTitle").textContent = getViewTitle();
+
+    document.getElementById("listCount").textContent =
+        `${visible.length} ${t("count")}`;
+
+    if(!visible.length){
+
+        ordersList.innerHTML = `
+            <div class="empty">
+                <strong>${t("noOrders")}</strong>
+                ${t("noOrdersText")}
+            </div>
+        `;
+
+        return;
+
+    }
+
+    ordersList.innerHTML = visible.map(order=>{
+
+        const items = Array.isArray(order.order_items)
+            ? order.order_items
+            : [];
+
+        const itemHtml = items.map(item=>`
+
+            <div class="item-row">
+
+                <span>
+                    ${escapeHtml(item.product_name)}
+                    × ${Number(item.quantity)}
+                </span>
+
+                <span>
+                    ${sar(item.line_total)}
+                </span>
+
+            </div>
+
+        `).join("");
+
+        const isCompleted = order.status === "completed";
+        const isCancelled = order.status === "cancelled";
+
+        const payment = order.payment_method === "online"
+            ? t("paymentOnline")
+            : t("paymentCash");
+
+        const statusLabels = {
+            new:t("new"),
+            preparing:t("preparing"),
+            ready:t("ready"),
+            completed:t("completed"),
+            cancelled:t("cancelled")
+        };
+
+        const stageButtons = isCancelled ? "" : [
+
+            {
+                status:"ready",
+                label:t("stageOrdered")
+            },
+
+            {
+                status:"preparing",
+                label:t("stagePreparing")
+            },
+
+            {
+                status:"completed",
+                label:t("stageDelivered")
+            }
+
+        ].map(stage=>{
+
+            const isCurrent = order.status === stage.status;
+
+            return `
+
+                <button
+                    class="status-stage-button ${isCurrent ? "active" : ""}"
+                    data-status-id="${escapeHtml(order.id)}"
+                    data-next-status="${stage.status}"
+                    type="button">
+
+                    ${stage.label}
+
+                </button>
+
+            `;
+
+        }).join("");
+
+        return `
+
+            <article class="order-card
+                ${isCompleted ? "completed-card" : ""}
+                ${isCancelled ? "cancelled-card" : ""}">
+
+                <div class="order-top">
+
+                    <div>
+
+                        <div class="order-date">
+                            ${escapeHtml(dateText(order.created_at))}
+                        </div>
+
+                    </div>
+
+                    <span class="status-badge
+                        ${isCompleted ? "done" : ""}
+                        ${isCancelled ? "cancelled" : ""}">
+
+                        ${escapeHtml(statusLabels[order.status] || order.status)}
+
+                    </span>
+
+                </div>
+
+                <div class="customer">
+
+                    <div>
+
+                        <div class="detail-label">
+                            ${t("customer")}
+                        </div>
+
+                        <div class="detail-value">
+                            ${escapeHtml(order.customer_name)}
+                        </div>
+
+                    </div>
+
+                    <div>
+
+                        <div class="detail-label">
+                            ${t("mobile")}
+                        </div>
+
+                        <div class="detail-value">
+                            ${escapeHtml(order.customer_phone)}
+                        </div>
+
+                    </div>
+
+                    <div>
+
+                        <div class="detail-label">
+                            ${t("payment")}
+                        </div>
+
+                        <div class="detail-value">
+                            ${payment}
+                        </div>
+
+                    </div>
+
+                    <div>
+
+                        <div class="detail-label">
+                            ${t("pickup")}
+                        </div>
+
+                        <div class="detail-value">
+                            ${t("pickupValue")}
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="items">
+
+                    <div class="items-title">
+                        ${t("items")}
+                    </div>
+
+                    ${itemHtml || '<div class="item-row">—</div>'}
+
+                </div>
+
+                <div class="order-bottom">
+
+                    <div>
+
+                        <div class="detail-label">
+                            ${t("total")}
+                        </div>
+
+                        <div class="total">
+                            ${sar(order.total)}
+                        </div>
+
+                    </div>
+
+                    ${
+                        !isCancelled
+                            ? `
+                                <div class="order-actions status-actions">
+                                    ${stageButtons}
+                                </div>
+                            `
+                            : ""
+                    }
+
+                </div>
+
+            </article>
+
+        `;
+
+    }).join("");
+
+    /* ORDER STAGE BUTTONS */
+
+    ordersList.querySelectorAll("[data-next-status]")
+    .forEach(button=>{
+
+        button.addEventListener("click",async()=>{
+
+            await updateOrderStatus(
+                button.dataset.statusId,
+                button.dataset.nextStatus,
+                button
+            );
+
+        });
+
+    });
+
+}
+
+/* ================================
+   UPDATE ORDER STAGE
+================================ */
+
+async function updateOrderStatus(orderId,nextStatus,button){
+
+    const allowedStatuses = [
+        "ready",
+        "preparing",
+        "completed"
+    ];
+
+    if(!allowedStatuses.includes(nextStatus)){
+        return;
+    }
+
+    const order = cachedOrders.find(
+        item=>String(item.id) === String(orderId)
+    );
+
+    if(!order || order.status === "cancelled"){
+        return;
+    }
+
+    if(order.status === nextStatus){
+        return;
+    }
+
+    button.disabled = true;
+
+    const {error} = await db
+        .from("orders")
+        .update({
+            status:nextStatus
+        })
+        .eq("id",orderId);
+
+    if(error){
+
+        console.error(error);
+
+        setMessage(dashboardMessage,t("updateError"));
+
+        await loadOrders();
+
+        return;
+
+    }
+
+    order.status = nextStatus;
+
+    updateStatistics();
+
+    if(nextStatus === "preparing"){
+
+        changeView("pending");
+
+    }else if(nextStatus === "completed"){
+
+        changeView("completed");
+
+    }else{
+
+        renderOrders();
+
+    }
+
+    setMessage(
+        dashboardMessage,
+        t("statusUpdated"),
+        false
+    );
+
+}
+
+/* ================================
+   MANUAL REFRESH
+================================ */
+
+document.getElementById("refreshButton")
+.addEventListener("click",async()=>{
+
+    await loadOrders();
+
+    await loadStoreStatus();
+
+    await loadCustomerQuestions();
+
+});
+
+/* ================================
+   SIGN OUT
+================================ */
+
+document.getElementById("signOutButton")
+.addEventListener("click",async()=>{
+
+    const {error} = await db.auth.signOut();
+
+    if(error){
+
+        console.error(error);
+
+        setMessage(
+            dashboardMessage,
+            t("updateError")
+        );
+
+        return;
+
+    }
+
+    cachedOrders = [];
+    cachedQuestions = [];
+
+    currentStoreIsOpen = null;
+
+    dashboard.classList.add("hidden");
+    loginPanel.classList.remove("hidden");
+
+    document.getElementById("password").value = "";
+
+    const signedInElement = document.getElementById("signedInAs");
+
+    signedInElement.textContent = "";
+
+    delete signedInElement.dataset.email;
+
+    updateStatistics();
+    renderStoreStatus();
+    renderCustomerQuestions();
+
+    setMessage(
+        loginMessage,
+        t("signOutMessage"),
+        false
+    );
+
+});
+
+/* ================================
+   AUTOMATIC DAILY REFRESH
+================================ */
+
+function scheduleDailyRefresh(){
+
+    const now = new Date();
+
+    const parts = new Intl.DateTimeFormat("en-US",{
+        timeZone:"Asia/Riyadh",
+        hour:"2-digit",
+        minute:"2-digit",
+        second:"2-digit",
+        hourCycle:"h23"
+    }).formatToParts(now);
+
+    const values = {};
+
+    parts.forEach(part=>{
+        values[part.type] = Number(part.value);
+    });
+
+    const secondsPassed =
+        values.hour * 3600 +
+        values.minute * 60 +
+        values.second;
+
+    const millisecondsUntilMidnight =
+        (86400 - secondsPassed) * 1000;
+
+    setTimeout(async()=>{
+
+        if(!dashboard.classList.contains("hidden")){
+            await loadOrders();
+        }
+
+        scheduleDailyRefresh();
+
+    },millisecondsUntilMidnight + 1000);
+
+}
+
+/* ================================
+   AUTO REFRESH CUSTOMER QUESTIONS
+================================ */
+
+/* تحديث أسئلة كيتي كل 30 ثانية */
+
+setInterval(()=>{
+
+    if(!dashboard.classList.contains("hidden")){
+        loadCustomerQuestions();
+    }
+
+},30000);
+
+/* ================================
+   CHECK EXISTING SESSION
+================================ */
+
+(async function init(){
+
+    const {data,error} = await db.auth.getSession();
+
+    if(error){
+
+        console.error(error);
+
+        setMessage(
+            loginMessage,
+            t("verifyError")
+        );
+
+        return;
+
+    }
+
+    if(data.session?.user){
+        await showDashboard(data.session.user);
+    }
+
+    scheduleDailyRefresh();
+
+})();
+
+</script>
+
+</body>
+</html>
